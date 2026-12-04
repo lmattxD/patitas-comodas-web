@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Cómodas: LogIn</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .caja-log { background: #f8fafc; border-left: 4px solid #27ae60; padding: 12px; margin-top: 15px; font-family: monospace; white-space: pre-wrap; font-size: 13px; }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">🐾 Inicia sesión para acceder a tu cuenta y carrito</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Accesorios.html" class="btn-back">← Volver al Catálogo</a>
+              </div>
+            </nav>
+        </header>
+
+        <section class="LogIn-section page-section">
+            <div class="container LogIn-layout">
+
+              <form class="booking-form product-card" id="formLogin" onsubmit="event.preventDefault(); procesarLogin();">
+
+                <h1 class="REGISTRO">LOGIN</h1>
+                <p class="form-subtitle">Ingresa tus datos para acceder</p>
+
+                <div class="form-grupo">
+                  <label for="nombre">Nombre de usuario o Correo</label>
+                  <input class="cuadro-de-texto select-custom" type="text" id="nombre" name="nombre" placeholder="Ej. cliente@patitascomodas.pe" required>
+                </div>
+
+                <div class="form-grupo">
+                  <label for="contraseña">Contraseña</label>
+                  <input class="cuadro-de-texto select-custom" type="password" id="contraseña" name="contraseña" placeholder="Contraseña (ej. 123456)" required>
+                </div>
+                
+                <div style="margin: 10px 0;">
+                    <input type="checkbox" id="recuerdame"> Recuérdame
+                </div>
+
+                <button type="submit" class="btn-cart btn-LogIn" style="border:none; cursor:pointer; width:100%; text-align:center;">Ingresar</button>
+
+                <div id="estadoLogin" class="caja-log">Ingresa tus credenciales...</div>
+
+              </form>
+
+            </div> 
+        </section>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            function procesarLogin() {
+                const usuarioInput = document.getElementById("nombre").value.trim();
+                const passwordInput = document.getElementById("contraseña").value.trim();
+                const salida = document.getElementById("estadoLogin");
+
+                try {
+                    if (usuarioInput === "" || passwordInput === "") {
+                        throw new Error("Los campos de usuario y contraseña no pueden estar vacíos.");
+                    }
+
+                    if (passwordInput.length < 4) {
+                        throw new Error("La contraseña debe tener al menos 4 caracteres.");
+                    }
+
+                    const cuenta = obtenerCuenta();
+
+                    if (
+                        usuarioInput.toLowerCase() === cuenta.correo.toLowerCase() ||
+                        usuarioInput.toLowerCase() === cuenta.nombre.toLowerCase() ||
+                        usuarioInput === "admin"
+                    ) {
+                        cuenta.nombre = usuarioInput;
+                        guardarCuenta(cuenta);
+                        localStorage.setItem("sesionActivaPatitas", "true");
+
+                        salida.style.borderLeftColor = "#27ae60";
+                        salida.textContent = `¡Acceso exitoso! Bienvenido de nuevo, ${cuenta.nombre}. Redirigiendo...`;
+
+                        setTimeout(() => {
+                            window.location.href = "Accesorios.html";
+                        }, 1200);
+                    } else {
+                        throw new Error("Usuario o contraseña incorrectos. (Prueba con 'Cliente Patitas' o tu correo).");
+                    }
+
+                } catch (error) {
+                    salida.style.borderLeftColor = "#e74c3c";
+                    salida.textContent = `ERROR DE ACCESO: ${error.message}`;
+                } finally {
+                    console.log("Intento de inicio de sesión finalizado.");
+                }
+            }
+        </script>
+    </body>
+</html>
