@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Libro de Reclamaciones</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .caja-log { background: #f8fafc; border-left: 4px solid #27ae60; padding: 12px; margin-top: 15px; font-family: monospace; white-space: pre-wrap; font-size: 13px; }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">📋 Libro de Reclamaciones — Atención en Arequipa y Envíos Nacionales</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Accesorios.html" class="btn-back">← Catálogo</a>
+                <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+              </div>
+            </nav>
+        </header>
+
+        <main class="container page-section">
+            <div class="contact-grid">
+
+              <form class="contact-card" id="formReclamo" onsubmit="event.preventDefault(); registrarReclamo();">
+                <h2>Libro de Reclamaciones</h2>
+                <p class="form-subtitle">Registra tu reclamo o queja sobre productos o envíos.</p>
+
+                <div class="form-grupo">
+                  <label for="r-nombre">Nombre completo</label>
+                  <input class="cuadro-de-texto" type="text" id="r-nombre" name="nombre" required placeholder="Tu nombre completo">
+                </div>
+
+                <div class="form-grupo">
+                  <label for="r-correo">Correo electrónico</label>
+                  <input class="cuadro-de-texto" type="email" id="r-correo" name="correo" required placeholder="tunombre@correo.com">
+                </div>
+
+                <div class="form-grupo">
+                  <label for="r-pedido">Código de pedido o producto</label>
+                  <div style="display:flex; gap:8px;">
+                    <input class="cuadro-de-texto" type="text" id="r-pedido" name="pedido" required placeholder="Ej: 101 o PED-2026">
+                    <button type="button" class="btn-back" onclick="solicitarCodigoPrompt()">Usar prompt()</button>
+                  </div>
+                </div>
+
+                <div class="form-grupo">
+                  <label for="r-tipo">Tipo de registro</label>
+                  <select class="cuadro-de-texto" id="r-tipo" name="tipo" required>
+                    <option value="reclamo">Reclamo (disconformidad con el producto/servicio)</option>
+                    <option value="queja">Queja (malestar en la atención o envío)</option>
+                  </select>
+                </div>
+
+                <div class="form-grupo">
+                  <label for="r-detalle">Detalle del reclamo o queja</label>
+                  <textarea class="cuadro-de-texto" id="r-detalle" name="detalle" rows="4" required placeholder="Describe lo ocurrido..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-cart">Registrar reclamo</button>
+
+                <div id="estadoReclamo" class="caja-log">Esperando registro...</div>
+              </form>
+
+              <div class="contact-card contact-info-card">
+                <h2>Información de Atención</h2>
+                <p class="info-desc">Cada registro genera un código de seguimiento para tu consulta.</p>
+
+                <div class="info-details">
+                  <p><strong>Razón social:</strong> Patitas Comodas</p>
+                  <p><strong>Ubicación:</strong> Arequipa, Perú</p>
+                  <p><strong>Horario:</strong> lunes a sábado, 9:00 a. m. – 6:00 p. m.</p>
+                </div>
+
+                <ul id="listaReclamos" style="margin-left: 20px; margin-bottom: 20px;"></ul>
+
+                <a href="Contacto.html" class="btn-back btn-explore">Ir a contacto</a>
+              </div>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", renderizarReclamos);
+
+            function solicitarCodigoPrompt() {
+                const codigo = prompt("Ingresa el código de tu pedido o accesorio (ej. 101):");
+                if (codigo !== null && codigo.trim() !== "") {
+                    document.getElementById("r-pedido").value = codigo.trim();
+                }
+            }
+
+            function obtenerReclamos() {
+                return JSON.parse(localStorage.getItem("reclamosPatitas") || "[]");
+            }
+
+            function guardarReclamos(lista) {
+                localStorage.setItem("reclamosPatitas", JSON.stringify(lista));
+            }
+
+            function renderizarReclamos() {
+                const lista = obtenerReclamos();
+                const ul = document.getElementById("listaReclamos");
+                ul.innerHTML = "";
+                for (let i = 0; i < lista.length; i++) {
+                    const item = lista[i];
+                    const li = document.createElement("li");
+                    li.textContent = `${item.folio} (${item.tipo}) - Pedido: ${item.pedido} - ${item.nombre}`;
+                    ul.appendChild(li);
+                }
+            }
+
+            function registrarReclamo() {
+                const confirmar = confirm("¿Deseas registrar este reclamo en el Libro de Reclamaciones?");
+                if (!confirmar) return;
+
+                const nombre = document.getElementById("r-nombre").value.trim();
+                const correo = document.getElementById("r-correo").value.trim();
+                const pedido = document.getElementById("r-pedido").value.trim();
+                const tipo = document.getElementById("r-tipo").value;
+                const detalle = document.getElementById("r-detalle").value.trim();
+                const salida = document.getElementById("estadoReclamo");
+
+                try {
+                    if (!nombre || !correo || !pedido || !detalle) {
+                        throw new Error("Completa todos los campos obligatorios.");
+                    }
+
+                    const lista = obtenerReclamos();
+                    const folio = `REC-${String(lista.length + 1).padStart(3, "0")}`;
+                    lista.push({ folio, nombre, correo, pedido, tipo, detalle });
+                    guardarReclamos(lista);
+                    renderizarReclamos();
+
+                    salida.textContent = `Registrado con folio ${folio} para ${nombre}.`;
+                    alert(`Reclamo registrado con código ${folio}.`);
+                    document.getElementById("formReclamo").reset();
+                } catch (err) {
+                    salida.textContent = `ERROR: ${err.message}`;
+                }
+            }
+        </script>
+    </body>
+</html>
