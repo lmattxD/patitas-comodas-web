@@ -1,0 +1,58 @@
+.header {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar {
+  background-color: #2b5c8f;
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2b5c8f;
+}
+
+.btn-back {
+  background-color: #eef2f5;
+  color: #2b5c8f;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-back:hover {
+  background-color: #dbe4ec;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #eef5fc 0%, #e3edf7 100%);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  color: #1a365d;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #4a5568;
+  font-size: 1.05rem;
+}
