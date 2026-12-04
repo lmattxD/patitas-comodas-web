@@ -130,16 +130,19 @@
                 actualizarBadgeCarrito();
             }
 
-            function agregarRegaloPush() {
-                const regalosSorpresa = [
-                    new Producto(901, "Ratón de Felpa con Hierba Gatera (Sorpresa)", 1, 14.00),
-                    new Producto(902, "Cuerda Trenzada Antiestrés (Sorpresa)", 1, 16.50),
-                    new Producto(903, "Disco Volador Suave para Paseos (Sorpresa)", 1, 19.00),
-                    new Producto(904, "Cascabel Colgante Interactiva (Sorpresa)", 1, 12.50)
-                ];
+            const regalosSorpresa2D=[
+                [901, "Ratón de Felpa con Hierba Gatera (Sorpresa)", 14.00],
+                [902, "Cuerda Trenzada Antiestrés (Sorpresa)", 16.50],
+                [903, "Disco Volador Suave para Paseos (Sorpresa)", 19.00],
+                [904, "Cascabel Colgante Interactiva (Sorpresa)", 12.50]
+            ];
 
-                const indiceAleatorio = Math.floor(Math.random() * regalosSorpresa.length);
-                const regaloElegido = regalosSorpresa[indiceAleatorio];
+            function agregarRegaloPush() {
+                const indiceAleatorio = Math.floor(Math.random() * regalosSorpresa2D.length);
+                const fila = regalosSorpresa2D[indiceAleatorio];
+
+                // Acceso por fila y columna: fila[0] = código, fila[1] = nombre, fila[2] = precio
+                const regaloElegido = new Producto(fila[0], fila[1], 1, fila[2]);
 
                 const carrito = obtenerCarrito();
                 const len = carrito.push(regaloElegido);
