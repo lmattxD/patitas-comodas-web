@@ -1,0 +1,49 @@
+.marquee-section {
+  margin-top: 40px;
+  padding: 20px 0;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.marquee-section h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #2b5c8f;
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-infinite 20s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.brand-badge {
+  background: #eef2f5;
+  color: #2b5c8f;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
