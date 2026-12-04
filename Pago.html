@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Finalizar Pago</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .caja-log { background: #f8fafc; border-left: 4px solid #27ae60; padding: 12px; margin-top: 10px; font-family: monospace; white-space: pre-wrap; }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">💳 Pago Seguro — Envíos gratis mayores a S/ 150</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Carrito.html" class="btn-back">← Volver al Carrito (<span id="cart-count">0</span>)</a>
+                <a href="Cuenta.html" class="btn-back">Mi Cuenta</a>
+              </div>
+            </nav>
+        </header>
+
+        <main class="container page-section">
+            <div class="contact-grid">
+                <form class="contact-card" onsubmit="event.preventDefault(); confirmarPago();">
+                    <h2>Datos de Pago</h2>
+                    <p class="form-subtitle">Completa los datos para procesar tu compra.</p>
+
+                    <div class="form-grupo">
+                        <label for="pagoTitular">Nombre del Titular</label>
+                        <input class="cuadro-de-texto" type="text" id="pagoTitular" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="metodoPago">Método de Pago (SWITCH - CASE)</label>
+                        <select class="cuadro-de-texto" id="metodoPago" onchange="calcularResumenPago()">
+                            <option value="tarjeta">Tarjeta de Crédito / Débito (Sin recargo)</option>
+                            <option value="yape">Yape / Plin (5% de descuento)</option>
+                            <option value="transferencia">Transferencia BCP (3% de descuento)</option>
+                            <option value="contraentrega">Contraentrega en Arequipa (+S/ 10.00)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="numCuotas">Cuotas (Bucle FOR: 1 a 6 meses)</label>
+                        <input class="cuadro-de-texto" type="number" id="numCuotas" value="1" min="1" max="6" onchange="calcularResumenPago()">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="cupon">Cupón Promocional (Ej: PATITAS10)</label>
+                        <input class="cuadro-de-texto" type="text" id="cupon" placeholder="Ingresa tu cupón" onkeyup="calcularResumenPago()">
+                    </div>
+
+                    <button type="submit" class="btn-cart">Confirmar y Pagar Pedido</button>
+                </form>
+
+                <div class="contact-card contact-info-card">
+                    <h2>Resumen de Liquidación</h2>
+                    <div id="resumenLiquidacion" class="caja-log">Calculando...</div>
+
+                    <h3 style="margin-top: 15px;">Cronograma de Cuotas</h3>
+                    <div id="cronogramaCuotas" class="caja-log"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            let totalFinalCalculado = 0;
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const cuenta = obtenerCuenta();
+                document.getElementById("pagoTitular").value = cuenta.nombre;
+                calcularResumenPago();
+            });
+
+            function calcularResumenPago() {
+                const carrito = obtenerCarrito();
+                let subtotal = 0;
+                for (let i = 0; i < carrito.length; i++) {
+                    subtotal += carrito[i].calcularSubtotal();
+                }
+
+                let costoEnvio = 0;
+                let msgEnvio = "";
+                if (subtotal === 0) {
+                    costoEnvio = 0;
+                    msgEnvio = "Carrito vacío";
+                } else if (subtotal >= 150) {
+                    costoEnvio = 0;
+                    msgEnvio = "Envío GRATIS (Compra >= S/ 150)";
+                } else {
+                    costoEnvio = 12;
+                    msgEnvio = "Envío estándar (S/ 12.00)";
+                }
+
+                const metodo = document.getElementById("metodoPago").value;
+                let ajusteMetodo = 0;
+                let descMetodo = "";
+
+                switch (metodo) {
+                    case "tarjeta":
+                        ajusteMetodo = 0;
+                        descMetodo = "Tarjeta (0% comisión)";
+                        break;
+                    case "yape":
+                        ajusteMetodo = -(subtotal * 0.05);
+                        descMetodo = "Yape / Plin (-5% dcto)";
+                        break;
+                    case "transferencia":
+                        ajusteMetodo = -(subtotal * 0.03);
+                        descMetodo = "Transferencia (-3% dcto)";
+                        break;
+                    case "contraentrega":
+                        ajusteMetodo = 10;
+                        descMetodo = "Contraentrega (+S/ 10.00)";
+                        break;
+                    default:
+                        ajusteMetodo = 0;
+                        descMetodo = "Estándar";
+                }
+
+                const cupon = document.getElementById("cupon").value.trim().toUpperCase();
+                let dctoCupon = (cupon === "PATITAS10" && subtotal > 0) ? 10 : 0;
+
+                let total = Math.max(0, subtotal + costoEnvio + ajusteMetodo - dctoCupon);
+                let cuotas = Number(document.getElementById("numCuotas").value) || 1;
+                let factorInteres = (cuotas > 1) ? (1.01 ** cuotas) : 1;
+                let totalFinanciado = total * factorInteres;
+                let montoCuota = totalFinanciado / cuotas;
+
+                totalFinalCalculado = totalFinanciado;
+
+                document.getElementById("resumenLiquidacion").textContent =
+                    `Subtotal Productos:   S/ ${subtotal.toFixed(2)}\n` +
+                    `Envío (IF-ELSE IF):   ${msgEnvio} -> S/ ${costoEnvio.toFixed(2)}\n` +
+                    `Método (SWITCH):      ${descMetodo} -> S/ ${ajusteMetodo.toFixed(2)}\n` +
+                    `Descuento Cupón:     -S/ ${dctoCupon.toFixed(2)}\n` +
+                    `------------------------------------------\n` +
+                    `TOTAL A PAGAR:        S/ ${totalFinanciado.toFixed(2)}`;
+
+                let cronograma = "";
+                for (let c = 1; c <= cuotas; c++) {
+                    cronograma += `Cuota ${c}/${cuotas}: S/ ${montoCuota.toFixed(2)}\n`;
+                }
+                document.getElementById("cronogramaCuotas").textContent = cronograma;
+            }
+
+            function confirmarPago() {
+                const carrito = obtenerCarrito();
+                if (carrito.length === 0) {
+                    alert("Tu carrito está vacío. Agrega accesorios primero.");
+                    return;
+                }
+                const cuenta = obtenerCuenta();
+                if (totalFinalCalculado > cuenta.saldo) {
+                    alert(`Saldo insuficiente (Disponible: S/ ${cuenta.saldo.toFixed(2)}). Recarga en Mi Cuenta.`);
+                    return;
+                }
+
+                cuenta.saldo -= totalFinalCalculado;
+                cuenta.historialPagos.push(`Compra Patitas Cómodas (${new Date().toLocaleDateString()}) - S/ ${totalFinalCalculado.toFixed(2)}`);
+                guardarCuenta(cuenta);
+                guardarCarrito([]);
+                actualizarBadgeCarrito();
+                alert("¡Gracias por tu compra en Patitas Cómodas!");
+                window.location.href = "Cuenta.html";
+            }
+            document.addEventListener("DOMContentLoaded", function () {
+                const sesionActiva = localStorage.getItem("sesionActivaPatitas") === "true";
+                if (!sesionActiva) {
+                    window.location.href = "LogIn.html";
+                }
+            });
+        </script>
+    </body>
+</html>
