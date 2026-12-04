@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Blog y Multimedia</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/detalle-producto.css">
+        <link rel="stylesheet" href="Estilos/secciones_extra.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .multimedia-container {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                margin-top: 20px;
+            }
+            .media-box {
+                background: #f9f9f9;
+                padding: 15px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+            }
+            video, audio {
+                width: 100%;
+                max-width: 100%;
+                border-radius: 6px;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+          <div class="top-bar"><div class="container">Consejos, videos y audios para el cuidado animal</div></div>
+          <nav class="main-nav container">
+            <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+            <div>
+              <a href="Accesorios.html" class="btn-back">← Catálogo</a>
+              <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+            </div>
+          </nav>
+        </header>
+
+        <main class="container page-section">
+          <section class="page-header">
+            <h1>Guía Multimedia: Relajación y Cuidado de Mascotas</h1>
+            <p>Aprende técnicas visuales y escucha nuestros podcasts de asesoría animal.</p>
+          </section>
+
+          <div class="specs-section">
+            <h2>1. Video Tutorial: Uso correcto de la Cama Antiestrés</h2>
+            <p class="short-desc">Mira cómo nuestros amigos peludos disfrutan del máximo confort y descanso.</p>
+            
+            <div class="media-box">
+                <video controls poster="Imagenes/CamaAntiestres_GatosPerros.jpg">
+                    <source src="Videos/Doggo.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+            
+            <br>
+
+            <h2>2. Audio Podcast: ¿Cómo calmar la ansiedad por separación?</h2>
+            <p class="short-desc">Escucha este episodio de 5 minutos con consejos prácticos de veterinarios en Arequipa.</p>
+            
+            <div class="media-box">
+                <audio controls>
+                    <source src="Audios/Bird Sound.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+    </body>
+</html>
