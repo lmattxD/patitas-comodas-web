@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Carrito de Compras</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .tabla-carrito { width: 100%; border-collapse: collapse; margin: 15px 0; background: #fff; }
+            .tabla-carrito th, .tabla-carrito td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+            .tabla-carrito th { background-color: #2c3e50; color: #fff; }
+            .caja-log { background: #f8fafc; border-left: 4px solid #27ae60; padding: 12px; margin-top: 10px; font-family: monospace; white-space: pre-wrap; }
+            .fila-botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">🛒 Revisa tu pedido antes de finalizar la compra</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Accesorios.html" class="btn-back">← Seguir Comprando</a>
+                <button type="button" class="btn-pagar" onclick="irAPagar()">Ir a pagar</button>
+                <a href="Cuenta.html" class="btn-back">Mi Cuenta</a>
+              </div>
+            </nav>
+        </header>
+
+        <main class="container page-section">
+            <div class="contact-card">
+                <h2>Carrito de Compras — Patitas Cómodas</h2>
+                <p class="form-subtitle">Gestiona tus productos.</p>
+
+                <div class="fila-botones">
+                    <button type="button" class="btn-cart" onclick="agregarRegaloPush()">Juguete Sorpresa</button>
+                    <button type="button" class="btn-cart" onclick="agregarPrioritarioUnshift()">Envío Express</button>
+                    <button type="button" class="btn-back" onclick="quitarUltimoPop()">Quitar Último</button>
+                    <button type="button" class="btn-back" onclick="quitarPrimeroShift()">Quitar Primero</button>
+                    <button type="button" class="btn-back" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                </div>
+
+                <table class="tabla-carrito">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unit.</th>
+                            <th>Subtotal</th>
+                            <th>Quitar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyCarrito"></tbody>
+                </table>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:15px;">
+                    <h3 id="totalCarrito">Total a Pagar: S/ 0.00</h3>
+                    <a href="Pago.html" class="btn-cart" style="text-decoration:none;">Proceder al Pago →</a>
+                </div>
+
+                <div id="logPilaCola" class="caja-log">Historial de acciones del carrito...</div>
+            </div>
+
+            <div class="contact-card" style="margin-top: 20px;">
+                <h3>Verificador de Códigos de Pedido (Comparar 2 Arreglos)</h3>
+                <div class="form-grupo">
+                    <label>Lista Esperada (Arreglo A):</label>
+                    <input class="cuadro-de-texto" type="text" id="arr1Input" value="101, 102, 104">
+                </div>
+                <div class="form-grupo">
+                    <label>Lista Recibida (Arreglo B):</label>
+                    <input class="cuadro-de-texto" type="text" id="arr2Input" value="101, 102, 104">
+                </div>
+                <button type="button" class="btn-cart" onclick="compararDosArreglos()">Comparar Listas</button>
+                <div id="resultadoComparacion" class="caja-log">Esperando comparación...</div>
+            </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", renderizarCarrito);
+
+            function renderizarCarrito() {
+                const carrito = obtenerCarrito();
+                const tbody = document.getElementById("tbodyCarrito");
+                tbody.innerHTML = "";
+                let total = 0;
+
+                if (carrito.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7">Tu carrito está vacío. <a href="Accesorios.html">Explorar accesorios</a></td></tr>`;
+                } else {
+                    for (let i = 0; i < carrito.length; i++) {
+                        const item = carrito[i];
+                        const sub = item.calcularSubtotal();
+                        total += sub;
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `
+                            <td>${i + 1}</td>
+                            <td>${item.codigo}</td>
+                            <td>${item.nombre}</td>
+                            <td>${item.cantidad}</td>
+                            <td>S/ ${item.precio.toFixed(2)}</td>
+                            <td>S/ ${sub.toFixed(2)}</td>
+                            <td><button type="button" class="btn-back" onclick="eliminarIndice(${i})">X</button></td>
+                        `;
+                        tbody.appendChild(tr);
+                    }
+                }
+
+                document.getElementById("totalCarrito").textContent = `Total a Pagar: S/ ${total.toFixed(2)}`;
+                actualizarBadgeCarrito();
+            }
+
+            function agregarRegaloPush() {
+                const regalosSorpresa = [
+                    new Producto(901, "Ratón de Felpa con Hierba Gatera (Sorpresa)", 1, 14.00),
+                    new Producto(902, "Cuerda Trenzada Antiestrés (Sorpresa)", 1, 16.50),
+                    new Producto(903, "Disco Volador Suave para Paseos (Sorpresa)", 1, 19.00),
+                    new Producto(904, "Cascabel Colgante Interactiva (Sorpresa)", 1, 12.50)
+                ];
+
+                const indiceAleatorio = Math.floor(Math.random() * regalosSorpresa.length);
+                const regaloElegido = regalosSorpresa[indiceAleatorio];
+
+                const carrito = obtenerCarrito();
+                const len = carrito.push(regaloElegido);
+                guardarCarrito(carrito);
+                renderizarCarrito();
+                document.getElementById("logPilaCola").textContent =
+                    `push(): Sorpresa "${regaloElegido.nombre}" agregada al final. Total ítems en arreglo: ${len}`;
+            }
+
+            function agregarPrioritarioUnshift() {
+                const carrito = obtenerCarrito();
+                const len = carrito.unshift(new Producto(202, "Envío Express Prioritario", 1, 15.00));
+                guardarCarrito(carrito);
+                renderizarCarrito();
+                document.getElementById("logPilaCola").textContent = `unshift(): Insertado al inicio. Total ítems en arreglo: ${len}`;
+            }
+
+            function quitarUltimoPop() {
+                const carrito = obtenerCarrito();
+                if (carrito.length === 0) return;
+                const eliminado = carrito.pop();
+                guardarCarrito(carrito);
+                renderizarCarrito();
+                document.getElementById("logPilaCola").textContent = `pop() [LIFO]: Se quitó el último -> ${eliminado.nombre}`;
+            }
+
+            function quitarPrimeroShift() {
+                const carrito = obtenerCarrito();
+                if (carrito.length === 0) return;
+                const eliminado = carrito.shift();
+                guardarCarrito(carrito);
+                renderizarCarrito();
+                document.getElementById("logPilaCola").textContent = `shift() [FIFO]: Se quitó el primero -> ${eliminado.nombre}`;
+            }
+
+            function eliminarIndice(idx) {
+                const carrito = obtenerCarrito();
+                carrito.splice(idx, 1);
+                guardarCarrito(carrito);
+                renderizarCarrito();
+            }
+
+            function vaciarCarrito() {
+                const seguro = confirm("¿Seguro que deseas vaciar todos los productos del carrito?");
+                if (!seguro) return;
+
+                guardarCarrito([]);
+                renderizarCarrito();
+                document.getElementById("logPilaCola").textContent = "Carrito vaciado.";
+            }
+
+            function compararDosArreglos() {
+                const a1 = document.getElementById("arr1Input").value.split(",").map(x => x.trim());
+                const a2 = document.getElementById("arr2Input").value.split(",").map(x => x.trim());
+                const salida = document.getElementById("resultadoComparacion");
+
+                if (a1.length !== a2.length) {
+                    salida.textContent = `NO SON IGUALES: Longitudes distintas (${a1.length} vs ${a2.length}).`;
+                    return;
+                }
+
+                let i = 0;
+                let iguales = true;
+                while (i < a1.length) {
+                    if (a1[i] !== a2[i]) {
+                        iguales = false;
+                        break;
+                    }
+                    i += 1;
+                }
+
+                salida.textContent = iguales
+                    ? `SON IGUALES: Ambos arreglos coinciden en sus ${a1.length} elementos.`
+                    : `NO SON IGUALES: Diferencia en índice [${i}] ("${a1[i]}" vs "${a2[i]}").`;
+            }
+        </script>
+    </body>
+</html>
