@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Cama Antiestrés Acolchada Talla L</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/detalle-producto.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar">
+              Envíos gratis a nivel nacional por compras mayores a S/ 150
+            </div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Accesorios.html" class="btn-back">← Catálogo</a>
+                <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+                <a href="Cuenta.html" class="btn-back">👤 Mi Cuenta</a>
+              </div>
+            </nav>
+          </header>
+
+          <main class="container product-detail-section">
+
+            <nav class="breadcrumb">
+              <a href="Accesorios.html">Inicio</a> / <a href="Accesorios.html">Mascotas</a> / Cama Antiestrés Acolchada Talla L
+            </nav>
+
+            <div class="detail-grid">
+
+              <div class="product-gallery">
+                <div class="main-image-container">
+                  <img id="main-img" src="Imagenes/CamaAntiestres_GatosPerros.jpg" alt="Cama Antiestrés para mascotas">
+                </div>
+                <div class="thumbnail-list">
+                  <div class="thumb active" onclick="changeImage(this, 'Imagenes/CamaAntiestres_GatosPerros.jpg')">
+                    <img src="Imagenes/CamaAntiestres_GatosPerros.jpg" alt="Vista 1">
+                  </div>
+                  <div class="thumb" onclick="changeImage(this, 'Imagenes/CamaAntiestres_Detalle.jpg')">
+                    <img src="Imagenes/CamaAntiestres_GatosPerros.jpg" alt="Vista 2">
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-buy-info">
+                <span class="detail-tag">Perros / Gatos</span>
+                <h1>Cama Antiestrés Acolchada Talla L</h1>
+                <p class="detail-price">S/ 89.90</p>
+
+                <p class="short-desc">
+                  Diseñada para brindar máxima comodidad y soporte articular a tus mascotas. Su tejido ultrasuave reduce la ansiedad y proporciona un descanso profundo y reparador.
+                </p>
+
+                <div class="option-group">
+                  <label for="color-select">Color:</label>
+                  <select id="color-select" class="select-custom">
+                    <option value="gris">Gris Oscuro</option>
+                    <option value="beige">Beige Cálido</option>
+                    <option value="rosa">Rosa Pastel</option>
+                  </select>
+                </div>
+
+                <div class="option-group">
+                  <label>Cantidad:</label>
+                  <div class="quantity-control">
+                    <button class="btn-qty" type="button" onclick="adjustQty(-1)">-</button>
+                    <input type="number" id="qty" class="qty-input" value="1" min="1" readonly>
+                    <button class="btn-qty" type="button" onclick="adjustQty(1)">+</button>
+                  </div>
+                </div>
+
+                <button class="btn-cart" type="button" onclick="agregarCamaAlCarrito()">
+                  Agregar al carrito
+                </button>
+                <br>
+                <button class="btn-buy" type="button" onclick="comprarAhoraCama()">
+                  Comprar ahora
+                </button>
+              </div>
+
+            </div>
+
+            <section class="specs-section">
+              <h2>Especificaciones Técnicas</h2>
+              <table class="specs-table">
+                <tr>
+                  <td>Dimensiones:</td>
+                  <td>70 cm x 70 cm x 20 cm</td>
+                </tr>
+                <tr>
+                  <td>Material exterior:</td>
+                  <td>Peluche de fibra sintética hipoalergénica</td>
+                </tr>
+                <tr>
+                  <td>Relleno:</td>
+                  <td>Algodón de polipropileno de alta densidad</td>
+                </tr>
+                <tr>
+                  <td>Mantenimiento:</td>
+                  <td>Apto para lavadora (ciclo suave)</td>
+                </tr>
+                <tr>
+                  <td>Base:</td>
+                  <td>Antideslizante e impermeable</td>
+                </tr>
+              </table>
+            </section>
+
+          </main>
+
+        <footer class="footer">
+            <div class="container footer-links">
+              <a href="SobreNosotros.html">Sobre Nosotros</a> |
+              <a href="Contacto.html">Contáctanos</a> |
+              <a href="Terminos.html">Términos y Condiciones</a> |
+              <a href="Privacidad.html">Políticas de Privacidad</a> |
+              <a href="FAQ.html">Preguntas Frecuentes</a> |
+              <a href="Blog.html">Blog</a> |
+              <a href="Ubicacion.html">Encuéntranos</a> |
+              <a href="Reclamos.html">Libro de Reclamaciones</a>
+            </div>
+            <div class="container">
+              <p>&copy; 2026 Catálogo de Accesorios. Todos los derechos reservados.</p>
+              <p>📍 Envíos y atención: Arequipa, Perú | WhatsApp: +51 987 654 321</p>
+            </div>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            function changeImage(thumb, newSrc) {
+              document.getElementById('main-img').src = newSrc;
+              document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+              thumb.classList.add('active');
+            }
+
+            function adjustQty(amount) {
+              const qtyInput = document.getElementById('qty');
+              let currentVal = parseInt(qtyInput.value) || 1;
+              currentVal += amount;
+              if (currentVal < 1) currentVal = 1;
+              qtyInput.value = currentVal;
+            }
+
+            function agregarCamaAlCarrito() {
+              const qty = parseInt(document.getElementById('qty').value) || 1;
+              const color = document.getElementById('color-select').value;
+              agregarAlCarrito(101, qty);
+              console.log(`Cama añadida: cantidad=${qty}, color=${color}`);
+            }
+
+            function comprarAhoraCama() {
+              const qty = parseInt(document.getElementById('qty').value) || 1;
+              agregarAlCarrito(101, qty);
+              window.location.href = "Pago.html";
+            }
+        </script>
+    </body>
+</html>
