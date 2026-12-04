@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patitas Comodas: Rascador Interactivo Multinivel</title>
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/detalle-producto.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+    </head>
+    <body>
+        <header class="header">
+          <div class="top-bar">
+            Envíos gratis a nivel nacional por compras mayores a S/ 150
+          </div>
+          <nav class="main-nav container">
+            <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+            <div>
+              <a href="Accesorios.html" class="btn-back">← Catálogo</a>
+              <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+              <a href="Cuenta.html" class="btn-back">👤 Mi Cuenta</a>
+            </div>
+          </nav>
+        </header>
+
+        <main class="container product-detail-section">
+
+          <nav class="breadcrumb">
+            <a href="Accesorios.html">Inicio</a> / <a href="Accesorios.html">Gatos</a> / Rascador Interactivo Multinivel
+          </nav>
+
+          <div class="detail-grid">
+
+            <div class="product-gallery">
+              <div class="main-image-container">
+                <img id="main-img" src="Imagenes/Rascador_Gatos.jpg" alt="Rascador Interactivo Multinivel">
+              </div>
+              <div class="thumbnail-list">
+                <div class="thumb active" onclick="changeImage(this, 'Imagenes/Rascador_Gatos.jpg')">
+                  <img src="Imagenes/Rascador_Gatos.jpg" alt="Vista 1">
+                </div>
+              </div>
+            </div>
+
+            <div class="product-buy-info">
+              <span class="detail-tag">Gatos</span>
+              <h1>Rascador Interactivo Multinivel</h1>
+              <p class="detail-price">S/ 65.00</p>
+
+              <p class="short-desc">
+                Estructura multinivel con postes recubiertos de cuerda de sisal natural, cueva acogedora de descanso y pompón colgante para estimular el instinto de juego de tu gato.
+              </p>
+
+              <div class="option-group">
+                <label for="variant-select">Variante / Color:</label>
+                <select id="variant-select" class="select-custom">
+                  <option value="Beige Natural">Beige Natural</option>
+                  <option value="Gris Humo">Gris Humo</option>
+                </select>
+              </div>
+
+              <div class="option-group">
+                <label>Cantidad:</label>
+                <div class="quantity-control">
+                  <button class="btn-qty" type="button" onclick="adjustQty(-1)">-</button>
+                  <input type="number" id="qty" class="qty-input" value="1" min="1" readonly>
+                  <button class="btn-qty" type="button" onclick="adjustQty(1)">+</button>
+                </div>
+              </div>
+
+              <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarRascadorAlCarrito()">
+                Agregar al carrito
+              </button>
+              <br>
+              <button class="btn-buy" style="border: none; cursor: pointer;" onclick="comprarAhoraRascador()">
+                Comprar ahora
+              </button>
+            </div>
+
+          </div>
+
+          <section class="specs-section">
+            <h2>Especificaciones Técnicas</h2>
+            <table class="specs-table">
+              <tr>
+                <td>Altura total:</td>
+                <td>85 cm (Base 40 cm x 40 cm)</td>
+              </tr>
+              <tr>
+                <td>Material de postes:</td>
+                <td>Cuerda de sisal 100% natural</td>
+              </tr>
+              <tr>
+                <td>Revestimiento:</td>
+                <td>Felpa suave de alta resistencia</td>
+              </tr>
+            </table>
+          </section>
+
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-links">
+              <a href="SobreNosotros.html">Sobre Nosotros</a> |
+              <a href="Contacto.html">Contáctanos</a> |
+              <a href="Terminos.html">Términos y Condiciones</a> |
+              <a href="Privacidad.html">Políticas de Privacidad</a> |
+              <a href="FAQ.html">Preguntas Frecuentes</a> |
+              <a href="Blog.html">Blog</a> |
+              <a href="Ubicacion.html">Encuéntranos</a> |
+              <a href="Reclamos.html">Libro de Reclamaciones</a>
+            </div>
+            <div class="container">
+              <p>&copy; 2026 Catálogo de Accesorios. Todos los derechos reservados.</p>
+              <p>📍 Envíos y atención: Arequipa, Perú | WhatsApp: +51 987 654 321</p>
+            </div>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            function changeImage(thumb, newSrc) {
+                document.getElementById('main-img').src = newSrc;
+                document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+            }
+
+            function adjustQty(amount) {
+                const qtyInput = document.getElementById('qty');
+                let currentVal = parseInt(qtyInput.value) || 1;
+                currentVal += amount;
+                if (currentVal < 1) currentVal = 1;
+                qtyInput.value = currentVal;
+            }
+
+            function agregarRascadorAlCarrito() {
+                const qty = parseInt(document.getElementById('qty').value) || 1;
+                agregarAlCarrito(102, qty);
+            }
+
+            function comprarAhoraRascador() {
+                const qty = parseInt(document.getElementById('qty').value) || 1;
+                agregarAlCarrito(102, qty);
+                window.location.href = "Pago.html";
+            }
+        </script>
+    </body>
+</html>
