@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Mi Cuenta</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+        <style>
+            .caja-log { background: #f8fafc; border-left: 4px solid #27ae60; padding: 12px; margin-top: 10px; font-family: monospace; white-space: pre-wrap; }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">👤 Gestiona tu perfil, saldo y pedidos</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Accesorios.html" class="btn-back">Catálogo</a>
+                <a href="Carrito.html" class="btn-back">Carrito (<span id="cart-count">0</span>)</a>
+              </div>
+            </nav>
+        </header>
+
+        <main class="container page-section">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+                        <div>
+                            <h2>Detalles de Mi Cuenta</h2>
+                            <p id="estado-sesion" style="font-size:13px; color:#555;">Verificando sesión...</p>
+                        </div>
+                        <button type="button" class="btn-back" style="background:#c0392b; color:#fff; border:none; cursor:pointer;" onclick="cerrarSesion()">
+                            Cerrar sesión
+                        </button>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Nombre Completo</label>
+                        <input class="cuadro-de-texto" type="text" id="cuentaNombre">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Correo Electrónico</label>
+                        <input class="cuadro-de-texto" type="email" id="cuentaCorreo">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Ciudad</label>
+                        <input class="cuadro-de-texto" type="text" id="cuentaCiudad">
+                    </div>
+                    <button type="button" class="btn-cart" onclick="actualizarPerfil()">Guardar Datos</button>
+
+                    <hr style="margin: 18px 0;">
+                    <h3>Saldo Disponible: <span id="saldoActual" style="color:#27ae60;">S/ 0.00</span></h3>
+                    <div class="form-grupo">
+                        <label>Recargar Saldo (Validado con try...catch)</label>
+                        <input class="cuadro-de-texto" type="text" id="montoRecarga" placeholder="Ej: 200">
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-cart" onclick="recargarSaldo()">Recargar (+=)</button>
+                        <button type="button" class="btn-back" onclick="ajustarSaldo('++')">+ S/ 1 (++)</button>
+                        <button type="button" class="btn-back" onclick="ajustarSaldo('--')">- S/ 1 (--)</button>
+                    </div>
+                    <div id="estadoTryCatch" class="caja-log">Listo para recargar...</div>
+                </div>
+
+                <div class="contact-card contact-info-card">
+                    <h2>Historial de Compras</h2>
+                    <ul id="listaHistorial" style="margin-left: 20px; margin-bottom: 20px;"></ul>
+
+                    <h3>Inspección de Objeto y <code>typeof</code></h3>
+                    <button type="button" class="btn-back" onclick="auditarTipos()">Verificar Tipos de Datos</button>
+                    <div id="salidaTypeof" class="caja-log">Presiona para auditar el objeto cuenta...</div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const sesionActiva = localStorage.getItem("sesionActivaPatitas");
+                if (sesionActiva !== "true") {
+                    window.location.href = "LogIn.html";
+                    return;
+                }
+
+                cargarDatosCuenta();
+            });
+
+            function cargarDatosCuenta() {
+                actualizarEstadoSesion();
+                const c = obtenerCuenta();
+                document.getElementById("cuentaNombre").value = c.nombre;
+                document.getElementById("cuentaCorreo").value = c.correo;
+                document.getElementById("cuentaCiudad").value = c.ciudad;
+                document.getElementById("saldoActual").textContent = `S/ ${c.saldo.toFixed(2)}`;
+
+                const ul = document.getElementById("listaHistorial");
+                ul.innerHTML = "";
+                c.historialPagos.forEach((mov, i) => {
+                    const li = document.createElement("li");
+                    li.textContent = `${i + 1}. ${mov}`;
+                    ul.appendChild(li);
+                });
+            }
+
+            function actualizarPerfil() {
+                const c = obtenerCuenta();
+                c.nombre = document.getElementById("cuentaNombre").value.trim();
+                c["correo"] = document.getElementById("cuentaCorreo").value.trim();
+                c["ciudad"] = document.getElementById("cuentaCiudad").value.trim();
+                guardarCuenta(c);
+                cargarDatosCuenta();
+                alert("Perfil actualizado.");
+            }
+
+            function recargarSaldo() {
+                const entrada = document.getElementById("montoRecarga").value.trim();
+                const salida = document.getElementById("estadoTryCatch");
+
+                try {
+                    if (entrada === "") throw new Error("Ingresa un monto.");
+                    const monto = Number(entrada);
+                    if (isNaN(monto) || monto <= 0) throw new Error("El monto debe ser un número mayor a 0.");
+
+                    const c = obtenerCuenta();
+                    c.saldo += monto;
+                    c.historialPagos.push(`Recarga de saldo: +S/ ${monto.toFixed(2)}`);
+                    guardarCuenta(c);
+                    cargarDatosCuenta();
+                    salida.textContent = `ÉXITO: Recarga de S/ ${monto.toFixed(2)} aplicada.`;
+                } catch (err) {
+                    salida.textContent = `ERROR (catch): ${err.message}`;
+                } finally {
+                    document.getElementById("montoRecarga").value = "";
+                }
+            }
+
+            function ajustarSaldo(op) {
+                const c = obtenerCuenta();
+                if (op === "++") c.saldo++;
+                else if (c.saldo >= 1) c.saldo--;
+                guardarCuenta(c);
+                cargarDatosCuenta();
+            }
+
+            function auditarTipos() {
+                const c = obtenerCuenta();
+                const perfil = {
+                    nombre: c.nombre,
+                    saldo: c.saldo,
+                    verificado: true,
+                    saludar: function () { return `Cliente: ${this.nombre} (${c.ciudad})`; }
+                };
+
+                document.getElementById("salidaTypeof").textContent =
+                    `${perfil.saludar()}\n` +
+                    `typeof nombre:     ${typeof perfil.nombre}\n` +
+                    `typeof saldo:      ${typeof perfil.saldo}\n` +
+                    `typeof verificado: ${typeof perfil.verificado}\n` +
+                    `typeof historial:  ${typeof c.historialPagos}`;
+            }
+        </script>
+    </body>
+</html>
