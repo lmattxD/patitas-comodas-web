@@ -326,3 +326,12 @@ function mostrarDialogo(mensaje, titulo = "Patitas Cómodas") {
         alert(mensaje);
     }
 }
+
+const mq = window.matchMedia("(max-width: 768px)");
+
+function syncResponsive(e) {
+  document.body.classList.toggle("is-mobile", e.matches);
+}
+
+syncResponsive(mq);
+mq.addEventListener("change", syncResponsive);
