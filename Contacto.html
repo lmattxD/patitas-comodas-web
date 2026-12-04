@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Patitas Comodas: Contáctanos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/formularios.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar"><div class="container">📍 Atención en Arequipa y Envíos Nacionales</div></div>
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <a href="javascript:history.back()" class="btn-back">← Volver</a>
+            </nav>
+        </header>
+
+        <main class="container page-section">
+            <div class="contact-grid">
+
+              <form class="contact-card" action="#" method="POST">
+                <h2>Formulario de contacto</h2>
+                <p class="form-subtitle">Los campos marcados son obligatorios.</p>
+
+                <div class="form-grupo">
+                  <label for="c-nombre">Nombre</label>
+                  <input class="cuadro-de-texto" type="text" id="c-nombre" name="nombre" required placeholder="Tu nombre">
+                </div>
+
+                <div class="form-grupo">
+                  <label for="c-email">Correo electrónico</label>
+                  <input class="cuadro-de-texto" type="email" id="c-email" name="email" required placeholder="tunombre@correo.com">
+                </div>
+
+                <div class="form-grupo">
+                  <label for="c-mascota">¿Para qué mascota buscas?</label>
+                  <select class="cuadro-de-texto" id="c-mascota" name="mascota" required>
+                    <option value="" disabled selected>Elige una opción</option>
+                    <option value="perros">🐶 Perros</option>
+                    <option value="gatos">🐱 Gatos</option>
+                    <option value="aves">🦜 Aves</option>
+                    <option value="peces">🐠 Peces</option>
+                    <option value="otros">Otros</option>
+                  </select>
+                </div>
+
+                <div class="form-grupo">
+                  <label for="c-mensaje">Tu consulta</label>
+                  <textarea class="cuadro-de-texto" id="c-mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-cart">Enviar mensaje</button>
+              </form>
+
+              <div class="contact-card contact-info-card">
+                <h2>Atención cercana</h2>
+                <p class="info-desc">Te ayudamos a encontrar accesorios cómodos y seguros para tu compañero.</p>
+
+                <div class="info-details">
+                  <p><strong>Horario:</strong> lunes a sábado, 9:00 a. m. – 6:00 p. m.</p>
+                  <p><strong>Ubicación:</strong> Arequipa, Perú</p>
+                </div>
+
+                <a href="Accesorios.html" class="btn-back btn-explore">Explorar accesorios</a>
+              </div>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer-links">
+            <a href="SobreNosotros.html">Sobre Nosotros</a> |
+            <a href="Contacto.html">Contáctanos</a> |
+            <a href="Terminos.html">Términos y Condiciones</a> |
+            <a href="Privacidad.html">Políticas de Privacidad</a> |
+            <a href="FAQ.html">Preguntas Frecuentes</a> |
+            <a href="Blog.html">Blog</a> |
+            <a href="Ubicacion.html">Encuéntranos</a> |
+            <a href="Reclamos.html">Libro de Reclamaciones</a>
+          </div>
+          <p>© 2026 Patitas Comodas. Todos los derechos reservados.</p>
+        </footer>
+    </body>
+</html>
