@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Patitas Comodas: Catálogo de Accesorios</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/catalogo.css">
+        <link rel="stylesheet" href="Estilos/productos.css">
+        <link rel="stylesheet" href="Estilos/carrusel.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+    </head>
+    <body>
+        <header class="header">
+            <div class="top-bar">
+              <div class="container">
+                🚚 Envíos de accesorios a todo el país | Asesoría en tallas y medidas por WhatsApp
+              </div>
+            </div>
+
+            <nav class="main-nav container">
+              <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+              <div>
+                <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+                <a href="Cuenta.html" class="btn-back">👤 Mi Cuenta</a>
+              </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="page-header">
+                <div class="container">
+                  <h1>Catálogo Exclusivo de Accesorios</h1>
+                  <p>Todo lo que necesitas para el confort, hábitat y entretenimiento de tu mascota.</p>
+                </div>
+            </section>
+
+          <section class="catalog-section">
+            <div class="container catalog-layout">
+
+              <aside class="filters-sidebar">
+                <h3>Filtrar Accesorios</h3>
+
+                <div class="filter-group">
+                  <h4>Mascota</h4>
+                  <label><input type="checkbox" name="pet" value="perros"> 🐶 Perros</label>
+                  <label><input type="checkbox" name="pet" value="gatos"> 🐱 Gatos</label>
+                  <label><input type="checkbox" name="pet" value="aves"> 🦜 Aves</label>
+                  <label><input type="checkbox" name="pet" value="peces"> 🐠 Peces</label>
+                </div>
+
+                <div class="filter-group">
+                  <h4>Categoría</h4>
+                  <label><input type="checkbox" name="category" value="camas"> Camas y Cojines</label>
+                  <label><input type="checkbox" name="category" value="juguetes"> Juguetes y Rascadores</label>
+                  <label><input type="checkbox" name="category" value="jaulas"> Jaulas y Casas</label>
+                  <label><input type="checkbox" name="category" value="peceras"> Peceras y Acuarios</label>
+                </div>
+
+                <div class="filter-group">
+                  <h4>Precio</h4>
+                  <label><input type="radio" name="price" value="all" checked> Todos</label>
+                  <label><input type="radio" name="price" value="0-50"> Hasta S/ 50</label>
+                  <label><input type="radio" name="price" value="50-100"> S/ 50 - S/ 100</label>
+                  <label><input type="radio" name="price" value="100+"> Más de S/ 100</label>
+                </div>
+              </aside>
+
+              <div class="products-container">
+                <div class="catalog-toolbar">
+                  <span class="results-count">Mostrando 4 accesorios destacados</span>
+                  <select name="sort" id="sort" class="sort-select">
+                    <option value="popular">Más populares</option>
+                    <option value="low-high">Precio: Menor a Mayor</option>
+                    <option value="high-low">Precio: Mayor a Menor</option>
+                  </select>
+                </div>
+
+                <div class="products-grid">
+
+                  <article class="product-card" data-pet="perros gatos" data-category="camas" data-price="89.90">
+                    <span class="tag">Perros / Gatos</span>
+                    <div class="product-image-wrapper">
+                      <a href="Producto_Cama.html">
+                        <img src="Imagenes/CamaAntiestres_GatosPerros.jpg" alt="Cama Antiestrés para mascotas">
+                      </a>
+                    </div>
+                    <div class="product-info">
+                      <h3><a href="Producto_Cama.html" style="text-decoration:none; color:inherit;">Cama Antiestrés Acolchada Talla L</a></h3>
+                      <p class="description">Ideal para descanso de perros medianos y grandes. Lavable y suave.</p>
+                      <p class="price">S/ 89.90</p>
+                      <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarAlCarrito(101, 1)">Agregar al carrito</button>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-pet="gatos" data-category="juguetes" data-price="65.00">
+                    <span class="tag">Gatos</span>
+                    <div class="product-image-wrapper">
+                      <a href="Producto_Rascador.html">
+                        <img src="Imagenes/Rascador_Gatos.jpg" alt="Rascador para gatos">
+                      </a>
+                    </div>
+                    <div class="product-info">
+                      <h3><a href="Producto_Rascador.html" style="text-decoration:none; color:inherit;">Rascador Interactivo Multinivel</a></h3>
+                      <p class="description">Incluye postes de yute, cueva de descanso y juguete colgante.</p>
+                      <p class="price">S/ 65.00</p>
+                      <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarAlCarrito(102, 1)">Agregar al carrito</button>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-pet="aves" data-category="jaulas" data-price="115.00">
+                    <span class="tag">Aves</span>
+                    <div class="product-image-wrapper">
+                      <a href="Producto_Jaula.html">
+                        <img src="Imagenes/Jaula_Aves.jpg" alt="Jaula para Aves">
+                      </a>
+                    </div>
+                    <div class="product-info">
+                      <h3><a href="Producto_Jaula.html" style="text-decoration:none; color:inherit;">Jaula Espaciosa con Columpio y Comederos</a></h3>
+                      <p class="description">Estructura metálica resistente con bandeja extraíble.</p>
+                      <p class="price">S/ 115.00</p>
+                      <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarAlCarrito(103, 1)">Agregar al carrito</button>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-pet="peces" data-category="peceras" data-price="140.00">
+                    <span class="tag">Peces</span>
+                    <div class="product-image-wrapper">
+                      <a href="Producto_Acuario.html">
+                        <img src="Imagenes/Pecera_Peces.jpg" alt="Kit Acuario de Vidrio">
+                      </a>
+                    </div>
+                    <div class="product-info">
+                      <h3><a href="Producto_Acuario.html" style="text-decoration:none; color:inherit;">Kit Acuario Vidrio 15L + Filtro + Luz LED</a></h3>
+                      <p class="description">Set completo listo para usar con sistema de filtrado silencioso.</p>
+                      <p class="price">S/ 140.00</p>
+                      <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarAlCarrito(104, 1)">Agregar al carrito</button>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-links">
+              <a href="SobreNosotros.html">Sobre Nosotros</a> |
+              <a href="Contacto.html">Contáctanos</a> |
+              <a href="Terminos.html">Términos y Condiciones</a> |
+              <a href="Privacidad.html">Políticas de Privacidad</a> |
+              <a href="FAQ.html">Preguntas Frecuentes</a> |
+              <a href="Blog.html">Blog</a> |
+              <a href="Ubicacion.html">Encuéntranos</a> |
+              <a href="Reclamos.html">Libro de Reclamaciones</a>
+            </div>
+            <div class="container">
+              <p>&copy; 2026 Catálogo de Accesorios. Todos los derechos reservados.</p>
+              <p>📍 Envíos y atención: Arequipa, Perú | WhatsApp: +51 987 654 321</p>
+            </div>
+        </footer>
+
+        <script src="js.js"></script>
+    </body>
+</html>
