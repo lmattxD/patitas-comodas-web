@@ -1,0 +1,181 @@
+.LogIn-section {
+  padding: 75px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+.LogIn-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.booking-form {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.REGISTRO {
+  font-size: 1.6rem;
+  color: #1a365d;
+  text-align: center;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.form-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #718096;
+  margin-bottom: 10px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-grupo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.cuadro-de-texto {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: #fff;
+  transition: border-color 0.2s;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.contact-card {
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-card h2 {
+  font-size: 1.5rem;
+  color: #1a365d;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.contact-card .form-subtitle {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+.contact-info-card {
+  justify-content: flex-start;
+}
+
+.contact-info-card .info-desc {
+  color: #4a5568;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.contact-info-card .info-details p {
+  font-size: 0.95rem;
+  color: #2d3748;
+  margin-bottom: 12px;
+}
+
+.btn-explore {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  padding: 10px 22px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.contact-card .btn-cart,
+.booking-form button[type="submit"],
+.btn-LogIn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #257fd3;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+  line-height: 1.4;
+}
+
+.contact-card .btn-cart:hover,
+.booking-form button[type="submit"]:hover,
+.btn-LogIn:hover {
+  background-color: #0e5fab;
+}
+
+.btn-pagar,
+button.btn-pagar,
+a.btn-pagar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 9px 18px;
+    background-color: #1e78d4;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pagar:hover,
+button.btn-pagar:hover,
+a.btn-pagar:hover {
+    background-color: #1660ad;
+}
