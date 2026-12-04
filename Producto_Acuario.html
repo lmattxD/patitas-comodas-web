@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patitas Comodas: Kit Acuario Vidrio 15L + Filtro + Luz LED</title>
+        <link rel="stylesheet" href="Estilos/base.css">
+        <link rel="stylesheet" href="Estilos/header.css">
+        <link rel="stylesheet" href="Estilos/detalle-producto.css">
+        <link rel="stylesheet" href="Estilos/footer.css">
+        <link rel="stylesheet" href="Estilos/responsive.css">
+    </head>
+    <body>
+
+        <header class="header">
+          <div class="top-bar">
+            Envíos gratis a nivel nacional por compras mayores a S/ 150
+          </div>
+          <nav class="main-nav container">
+            <a href="Accesorios.html" class="logo-text">🐾 Patitas Comodas</a>
+            <div>
+              <a href="Accesorios.html" class="btn-back">← Catálogo</a>
+              <a href="Carrito.html" class="btn-back">🛒 Carrito (<span id="cart-count">0</span>)</a>
+              <a href="Cuenta.html" class="btn-back">👤 Mi Cuenta</a>
+            </div>
+          </nav>
+        </header>
+
+        <main class="container product-detail-section">
+
+          <nav class="breadcrumb">
+            <a href="Accesorios.html">Inicio</a> / <a href="Accesorios.html">Peces</a> / Kit Acuario Vidrio 15L + Filtro + Luz LED
+          </nav>
+
+          <div class="detail-grid">
+
+            <div class="product-gallery">
+              <div class="main-image-container">
+                <img id="main-img" src="Imagenes/Pecera_Peces.jpg" alt="Kit Acuario Vidrio 15L + Filtro + Luz LED">
+              </div>
+              <div class="thumbnail-list">
+                <div class="thumb active" onclick="changeImage(this, 'Imagenes/Pecera_Peces.jpg')">
+                  <img src="Imagenes/Pecera_Peces.jpg" alt="Vista 1">
+                </div>
+              </div>
+            </div>
+
+            <div class="product-buy-info">
+              <span class="detail-tag">Peces</span>
+              <h1>Kit Acuario Vidrio 15L + Filtro + Luz LED</h1>
+              <p class="detail-price">S/ 140.00</p>
+
+              <p class="short-desc">
+                Set completo listo para usar. Incluye urna de vidrio reforzado de 15 litros, sistema de filtrado silencioso e iluminación LED de bajo consumo.
+              </p>
+
+              <div class="option-group">
+                <label for="variant-select">Variante / Tamaño:</label>
+                <select id="variant-select" class="select-custom">
+                  <option value="15L">Estándar 15 Litros</option>
+                  <option value="25L">Familiar 25 Litros</option>
+                </select>
+              </div>
+
+              <div class="option-group">
+                <label>Cantidad:</label>
+                <div class="quantity-control">
+                  <button class="btn-qty" type="button" onclick="adjustQty(-1)">-</button>
+                  <input type="number" id="qty" class="qty-input" value="1" min="1" readonly>
+                  <button class="btn-qty" type="button" onclick="adjustQty(1)">+</button>
+                </div>
+              </div>
+
+              <button class="btn-cart" style="border: none; cursor: pointer;" onclick="agregarAcuarioAlCarrito()">
+                Agregar al carrito
+              </button>
+              <br>
+              <button class="btn-buy" style="border: none; cursor: pointer;" onclick="comprarAhoraAcuario()">
+                Comprar ahora
+              </button>
+            </div>
+
+          </div>
+
+          <section class="specs-section">
+            <h2>Especificaciones Técnicas</h2>
+            <table class="specs-table">
+              <tr>
+                <td>Capacidad:</td>
+                <td>15 Litros</td>
+              </tr>
+              <tr>
+                <td>Accesorios incluidos:</td>
+                <td>Filtro interno sumergible + Tapa con Luz LED</td>
+              </tr>
+            </table>
+          </section>
+
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-links">
+              <a href="SobreNosotros.html">Sobre Nosotros</a> |
+              <a href="Contacto.html">Contáctanos</a> |
+              <a href="Terminos.html">Términos y Condiciones</a> |
+              <a href="Privacidad.html">Políticas de Privacidad</a> |
+              <a href="FAQ.html">Preguntas Frecuentes</a> |
+              <a href="Blog.html">Blog</a> |
+              <a href="Ubicacion.html">Encuéntranos</a> |
+              <a href="Reclamos.html">Libro de Reclamaciones</a>
+            </div>
+            <div class="container">
+              <p>&copy; 2026 Catálogo de Accesorios. Todos los derechos reservados.</p>
+              <p>📍 Envíos y atención: Arequipa, Perú | WhatsApp: +51 987 654 321</p>
+            </div>
+        </footer>
+
+        <script src="js.js"></script>
+        <script>
+            function changeImage(thumb, newSrc) {
+                document.getElementById('main-img').src = newSrc;
+                document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+            }
+
+            function adjustQty(amount) {
+                const qtyInput = document.getElementById('qty');
+                let currentVal = parseInt(qtyInput.value) || 1;
+                currentVal += amount;
+                if (currentVal < 1) currentVal = 1;
+                qtyInput.value = currentVal;
+            }
+
+            function agregarAcuarioAlCarrito() {
+                const qty = parseInt(document.getElementById('qty').value) || 1;
+                agregarAlCarrito(104, qty);
+            }
+
+            function comprarAhoraAcuario() {
+                const qty = parseInt(document.getElementById('qty').value) || 1;
+                agregarAlCarrito(104, qty);
+                window.location.href = "Pago.html";
+            }
+        </script>
+    </body>
+</html>
